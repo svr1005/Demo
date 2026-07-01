@@ -2,6 +2,7 @@ import Data.Book;
 
 import java.sql.SQLOutput;
 import java.util.*;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 public class BookStoreChallenge {
@@ -31,15 +32,9 @@ public class BookStoreChallenge {
         - Classics Collection: The bookstore is launching a classics collection.
             Identify and display books that were published before the year 2000.
          */
-        try {
-            extracted();
-        }catch(RuntimeException e)
-        {
-            System.out.println("Exception is handeled continuing the program flow");
-            e.printStackTrace();
-        }
         System.out.println();
         System.out.println();
+
         System.out.println("Answer 2");
          books.stream().filter(book->book.getPublicationYear()<2000).forEach(System.out::println);
          /*
@@ -72,6 +67,18 @@ public class BookStoreChallenge {
         Map<String, Integer> collect = books.stream().map(Book::getTitle).collect(Collectors.toMap(title -> title, String::length,
                 Integer::sum));
         System.out.println(collect);
+        System.out.println();
+        System.out.println();
+
+        try {
+            extracted();
+        }catch(RuntimeException e)
+        {
+            System.out.println("Exception is handeled continuing the program flow");
+            e.printStackTrace();
+        }
+        System.out.println();
+        System.out.println();
     }
 
     public static void extracted () {
@@ -85,4 +92,6 @@ public class BookStoreChallenge {
         String notFound = optionalString.orElseThrow(() -> new RuntimeException("Not Found"));
         System.out.println(notFound);
     }
+
+
 }
